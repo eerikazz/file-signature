@@ -4,6 +4,10 @@
   "description": "Automatically inserts a header comment when new files are created.",
   "version": "0.0.1",
   "publisher": "byErikas",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eerikazz/file-signature.git"
+  },
   "engines": {
     "vscode": "^1.85.0"
   },

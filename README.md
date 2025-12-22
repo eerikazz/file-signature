@@ -1,45 +1,39 @@
-# File Signature
+# Vue File Headers
 
-File headers with project context, file path, and author attribution for `.vue`, `.ts`, and `.js` files.
+Adds file headers with author, date, and file details to Vue projects.
 
-**New files** get a header automatically:
+## What it does
 
-```typescript
+New files get a header with project name, file path, and author:
+
+```
 //
 //  MyProject
 //
 //  Button.vue
 //  @/components/ui/Button.vue
 //
-//  Created by [Your Name] on [Date].
+//  Created by Erikas on 2025-01-15.
 //
 ```
 
-**Moved or renamed files** update automatically and track contributors:
+When you move or rename files, the path updates automatically.
 
-```typescript
-//  Created by Erikas on 2025-12-22.
-//  Updated by Alex on 2025-12-23.
-//
-```
+## Setup
 
-**Configuration** is handled by a `.signature` file in your project root:
+Create a `.signature` file in your project root (or run `File Signature: Init` from Command Palette):
 
 ```
 project=MyProject
 author=Your Name
 ```
 
->This file is created automatically on first use with the project name from `package.json`. You can also use VS Code settings (`fileHeaderStamp.*`) for global defaults.
+The file is created automatically on first use with the project name from `package.json`.
 
-**Keyboard shortcut** to update the header manually.:\
-Mac: `Cmd+Shift+H`\
-Win: `Ctrl+Shift+H`
+## Keyboard shortcut
+
+`Cmd+Shift+H` (Mac) or `Ctrl+Shift+H` (Win) to insert or update a header manually.
 
 ---
 
-**Open Source**  
-File Signature is open source! See the [source code](https://github.com/eerikazz/file-signature), report issues, or contribute on GitHub.
-
-[Install from Marketplace](https://marketplace.visualstudio.com/items?itemName=byErikas.file-signature)\
-[MIT License](LICENSE)
+[Source code](https://github.com/eerikazz/file-signature) · [Install from Marketplace](https://marketplace.visualstudio.com/items?itemName=byErikas.file-signature) · [MIT License](LICENSE)

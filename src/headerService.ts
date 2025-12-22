@@ -67,6 +67,39 @@ export async function updateHeaderOnMove(uri: vscode.Uri): Promise<void> {
 }
 
 /**
+ * Inserts a header if none exists, or updates an existing one.
+ * Returns the action taken: 'inserted', 'updated', or 'skipped'.
+ */
+export async function insertOrUpdateHeader(
+  uri: vscode.Uri
+): Promise<'inserted' | 'updated' | 'skipped'> {
+  const doc = await vscode.workspace.openTextDocument(uri);
+
+  if (!isLanguageEnabled(doc.languageId)) {
+    return 'skipped';
+  }
+
+  const content = doc.getText();
+  const headerInfo = parseExistingHeader(content, doc.languageId);
+
+  if (!headerInfo) {
+    // No header found, insert a new one
+    const workspaceFolder = vscode.workspace.getWorkspaceFolder(uri);
+    ensureSignatureFileExists(workspaceFolder);
+
+    const context = buildContext(uri, doc.languageId, workspaceFolder);
+    const header = buildNewHeader(context);
+
+    await applyEdit(uri, header, 'insert');
+    return 'inserted';
+  }
+
+  // Header exists, update it
+  await updateExistingHeader(uri);
+  return 'updated';
+}
+
+/**
  * Updates an existing header with new path information.
  *
  * Author attribution rules:

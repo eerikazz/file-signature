@@ -8,7 +8,7 @@
 import * as vscode from 'vscode';
 import * as fs from 'fs';
 import * as path from 'path';
-import { updateExistingHeader } from './headerService';
+import { updateExistingHeader, insertOrUpdateHeader } from './headerService';
 
 /**
  * Command: Initialize .signature File
@@ -63,6 +63,7 @@ export function registerInitSignatureCommand(): vscode.Disposable {
  * Command: Update Header in Current File
  *
  * Manually triggers a header update on the active file.
+ * If no header exists, inserts a new one.
  * Useful for updating headers after moving files outside VS Code
  * or for refreshing metadata.
  */
@@ -78,8 +79,14 @@ export function registerUpdateHeaderCommand(): vscode.Disposable {
       }
 
       try {
-        await updateExistingHeader(editor.document.uri);
-        vscode.window.showInformationMessage('Header updated!');
+        const result = await insertOrUpdateHeader(editor.document.uri);
+        if (result === 'inserted') {
+          vscode.window.showInformationMessage('Header inserted!');
+        } else if (result === 'updated') {
+          vscode.window.showInformationMessage('Header updated!');
+        } else {
+          vscode.window.showWarningMessage('File type not supported for headers');
+        }
       } catch (error) {
         console.error('file-header-stamp update error:', error);
         vscode.window.showErrorMessage('Failed to update header');
@@ -117,9 +124,6 @@ function buildSignatureFileContent(projectName: string): string {
     '',
     `project=${projectName}`,
     'author=',
-    '',
-    '# Optional metadata',
-    '# description=',
     '',
   ];
 

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Signature",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#keys" },
+    { "include": "#values" }
+  ],
+  "repository": {
+    "comments": {
+      "match": "^\\s*(#|//).*$",
+      "name": "comment.line.signature"
+    },
+    "keys": {
+      "match": "^\\s*([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?==)",
+      "captures": {
+        "1": { "name": "variable.other.key.signature" }
+      }
+    },
+    "values": {
+      "match": "(=)\\s*(.*)$",
+      "captures": {
+        "1": { "name": "keyword.operator.assignment.signature" },
+        "2": { "name": "string.unquoted.value.signature" }
+      }
+    }
+  },
+  "scopeName": "source.signature"
+}
+

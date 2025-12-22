@@ -1,8 +1,9 @@
 {
   "name": "file-signature",
   "displayName": "File Signature",
-  "description": "Automatically inserts a header comment when new files are created.",
-  "version": "0.0.1",
+  "description": "Automatically inserts and maintains file header comments with author tracking.",
+  "version": "0.1.0",
+  "icon": "icon.png",
   "publisher": "byErikas",
   "repository": {
     "type": "git",
@@ -19,25 +20,60 @@
     "onStartupFinished"
   ],
   "contributes": {
+    "languages": [
+      {
+        "id": "signature",
+        "aliases": ["Signature", "signature"],
+        "filenames": [".signature"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "signature",
+        "scopeName": "source.signature",
+        "path": "./syntaxes/signature.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "fileHeaderStamp.initSignature",
+        "title": "Init",
+        "category": "File Signature"
+      },
+      {
+        "command": "fileHeaderStamp.updateCurrentFile",
+        "title": "Update Header",
+        "category": "File Signature"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "fileHeaderStamp.updateCurrentFile",
+        "key": "ctrl+shift+h",
+        "mac": "cmd+shift+h",
+        "when": "editorTextFocus"
+      }
+    ],
     "configuration": {
       "type": "object",
       "title": "File Header Stamp",
       "properties": {
-      "fileHeaderStamp.template": {
+        "fileHeaderStamp.template": {
           "type": "string",
           "default": "",
-          "description": "Header template. If empty, a language-specific default (Apple-style) is used. Placeholders: ${fileName}, ${author}, ${date}, ${project}. Use \\n for line breaks."
-      },
+          "description": "Header template. If empty, uses default Option A style. Placeholders: ${fileName}, ${filePath}, ${author}, ${date}, ${project}. Use \\n for line breaks."
+        },
         "fileHeaderStamp.author": {
           "type": "string",
           "default": "",
-          "description": "Default author name used in the header. If empty, tries to read from a .signature file in the workspace root, then falls back to 'Your Name'."
-      },
-      "fileHeaderStamp.projectName": {
+          "description": "Default author name. Priority: .signature > this setting > 'Your Name'."
+        },
+        "fileHeaderStamp.projectName": {
           "type": "string",
           "default": "",
-          "description": "Project/app name used in the header. If empty, tries to read from a .signature file in the workspace root, then workspace folder name, then 'MyApp'."
-      },
+          "description": "Project name. Priority: .signature > this setting > package.json name > workspace folder > 'MyApp'."
+        },
         "fileHeaderStamp.enabledLanguages": {
           "type": "array",
           "items": {
@@ -48,7 +84,7 @@
             "javascript",
             "typescript"
           ],
-          "description": "Language IDs where the header will be inserted (e.g. vue, javascript, typescript)."
+          "description": "Language IDs where headers will be managed."
         }
       }
     }
